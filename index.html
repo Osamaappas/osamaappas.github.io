@@ -273,7 +273,7 @@ const lg=b=>b.logo?`<img src="${esc(asset(b.logo))}" alt="${esc(bname(b))}" load
 $('#yr').textContent=new Date().getFullYear();
 function renderContacts(){const L=[{k:'wa',u:ME.contacts[0].u,cls:'wa'},{k:'mail',u:ME.contacts[1].u},{k:'canva',u:ME.contacts[2].u}];const h=L.map(c=>`<a class="chip ${c.cls||''}" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(tx(c.k))}</a>`).join('');$('#contact').innerHTML=h;$('#fcontact').innerHTML=h;}
 function applyLang(l){LANG=l;const d=document.documentElement;d.lang=l;d.dir=l==='en'?'ltr':'rtl';document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tx(e.dataset.i));document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=tx(e.dataset.ph));$('#about').textContent=tx('about');$('#h2name').innerHTML=tx('h2');renderContacts();renderBrands();if(cur){$('#bl').innerHTML=lg(cur);$('#bn').textContent=bname(cur);$('#bt').textContent=btag(cur);renderTabs();renderBrand();}}
-document.querySelectorAll('#lang [data-lang]').forEach(b=>b.onclick=()=>{applyLang(b.dataset.lang);document.body.classList.remove('lang')});
+document.querySelectorAll('#lang [data-lang]').forEach(b=>b.onclick=()=>{applyLang(b.dataset.lang);document.body.classList.remove('lang');closeIntro()});
 
 /* intro */
 document.documentElement.style.setProperty('--bgimg','url('+asset('2-bg.jpg')+')');const intro=$('#intro');
