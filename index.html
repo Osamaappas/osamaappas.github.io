@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 /* intro */
 body.pre .wrap{display:none}body.lang #intro{display:none}#lang{display:none}body.lang #lang{display:flex}#lang{position:relative;z-index:6;min-height:640px;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:linear-gradient(rgba(5,2,10,.25),rgba(5,2,10,.75)),var(--bgimg,transparent) center/cover}#lang .l3{--s:130px;margin-bottom:10px}#lang h1{font-size:26px;font-weight:900}#lang p{color:var(--mute);font-size:14px;margin-bottom:6px}#lang .lb{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}#lang button{min-width:140px;padding:14px 24px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;font:700 18px Cairo,system-ui,sans-serif;cursor:pointer}#lang button:hover{background:var(--acc);border-color:var(--acc)}
 #intro{position:relative;z-index:5;min-height:640px;overflow:hidden;background:linear-gradient(rgba(5,2,10,.2),rgba(5,2,10,.72)),var(--bgimg,transparent) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .7s,visibility .7s,transform .7s}
-#intro.gone{display:none}
+#intro.gone{display:none}#intro .btn,#intro .skip{display:none!important}
 #intro .ring{pointer-events:none;position:absolute;width:min(78vw,440px);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;animation:spin 18s linear infinite}
 #intro .ring.r2{width:min(100vw,600px);animation-duration:28s;animation-direction:reverse;border-style:dashed}
 #intro .ring:after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--acc)}
@@ -130,7 +130,7 @@ footer .chips{justify-content:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body class="pre lang">
+<body class="pre">
 
 <div id="lang">
   <div class="l3" data-l3></div>
@@ -278,7 +278,7 @@ document.querySelectorAll('#lang [data-lang]').forEach(b=>b.onclick=()=>{applyLa
 /* intro */
 document.documentElement.style.setProperty('--bgimg','url('+asset('2-bg.jpg')+')');const intro=$('#intro');
 const closeIntro=()=>{intro.classList.add('gone');document.body.classList.remove('pre');};
-$('#start').onclick=closeIntro;$('#skip').onclick=closeIntro;
+const toPick=()=>{if(!document.body.classList.contains('lang')&&!intro.classList.contains('gone'))document.body.classList.add('lang')};intro.onclick=toPick;setTimeout(toPick,3200);
 
 document.querySelectorAll('[data-l3]').forEach(el=>{let h='<div class="plate"></div><div class="box" style="--g:'+GLYPH+'">';for(let i=14;i>=1;i--)h+='<div class="ly" style="transform:translateZ(-'+(i*2.6)+'px);filter:brightness('+(1-i*0.035)+')"></div>';h+='<div class="ly f"></div></div>';el.innerHTML=h});
 
