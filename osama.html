@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#010d37">
+<title>أسامة الغرباوي — تصميم · موشن · تطريز</title>
+<meta name="description" content="مصمم جرافيك • موشن جرافيك • مصمم تطريز — بورتفوليو فيه فيديوهات موشن، هويات بصرية، وتصميمات تطريز.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أسامة الغرباوي">
+<meta property="og:title" content="أسامة الغرباوي — تصميم · موشن · تطريز">
+<meta property="og:description" content="مصمم جرافيك • موشن جرافيك • مصمم تطريز — بورتفوليو فيه فيديوهات موشن، هويات بصرية، وتصميمات تطريز.">
+<meta property="og:url" content="https://osamaappas.github.io/osama.html">
+<meta property="og:image" content="https://osamaappas.github.io/og-osama.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="شعار أسامة الغرباوي — AI CREATOR">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="أسامة الغرباوي — تصميم · موشن · تطريز">
+<meta name="twitter:description" content="مصمم جرافيك • موشن جرافيك • مصمم تطريز — بورتفوليو فيه فيديوهات موشن، هويات بصرية، وتصميمات تطريز.">
+<meta name="twitter:image" content="https://osamaappas.github.io/og-osama.png">
+<meta name="twitter:image:alt" content="شعار أسامة الغرباوي — AI CREATOR">
+
+<link rel="image_src" href="https://osamaappas.github.io/og-osama.png">
+<noscript><meta http-equiv="refresh" content="0;url=https://osamaappas.github.io/"></noscript>
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#010d37;}
+  body{overflow:hidden;}
+</style>
+</head>
+<body>
+<script>
+(function () {
+  var DEST = 'https://osamaappas.github.io/';
+  var ENDPOINT = 'https://osama-elgharabawy.goatcounter.com/count';
+  var finished = false;
+  var started = Date.now();
+
+  function hit(path) {
+    var url = ENDPOINT + '?p=' + encodeURIComponent(path) + '&t=loc-scan&r=qr&rnd=' + Math.random().toString(36).slice(2, 7);
+    try { fetch(url, { mode: 'no-cors', cache: 'no-store', keepalive: true }); } catch (e) {}
+    try { var i = new Image(); i.src = url; } catch (e) {}
+  }
+
+  function finish(path) {
+    if (finished) { return; }
+    finished = true;
+    hit(path);
+    setTimeout(function () { window.location.replace(DEST); }, 200);
+  }
+
+  // Hard cap: never keep the visitor waiting more than ~1s.
+  setTimeout(function () { finish('/scan-ipfail'); }, 1000);
+
+  function clean(s) {
+    return String(s || '')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^A-Za-z0-9\u0600-\u06FF]+/g, '_')
+      .replace(/^_+|_+$/g, '')
+      .slice(0, 40);
+  }
+
+  function record(d) {
+    d = d || {};
+    var cc = String(d.country_code || d.countryCode || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 2);
+    var city = clean(d.city || d.region);
+    if (!cc && !city) { finish('/scan-ipfail'); return; }
+    finish('/scan/' + (cc || 'XX') + '-' + (city || 'unknown'));
+  }
+
+  fetch('https://ipwho.is/', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d && d.success === false) { throw new Error('lookup failed'); }
+      record(d);
+    })
+    .catch(function () {
+      if (Date.now() - started > 550) { finish('/scan-ipfail'); return; }
+      fetch('https://get.geojs.io/v1/ip/geo.json', { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(record)
+        .catch(function () { finish('/scan-ipfail'); });
+    });
+})();
+</script>
+</body>
+</html>
